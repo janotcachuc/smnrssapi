@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Local environment files
+.env
+.env.*
+
+# SQLite runtime data
+data/alerts.db
+data/*.db
+data/*.db-journal
+data/*.db-shm
+data/*.db-wal
+
+# Nginx cache mounted by docker compose
+nginx-cache/
+
+# archivos de DEV del Autor
+compose.yml

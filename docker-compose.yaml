@@ -1,0 +1,38 @@
+services:
+  smn-alerts:
+    build: .
+    container_name: smn-alerts
+    expose:
+      - "5080"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: smn-alerts-nginx
+    depends_on:
+      - smn-alerts
+    ports:
+      - "80:80"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/smn-alerts-http.conf:/etc/nginx/conf.d/http.conf:ro
+      - ./deploy/nginx/smn-alerts-server.conf:/etc/nginx/conf.d/smn-alerts.server.conf:ro
+      - nginx-cache:/var/cache/nginx/smn-alerts
+    restart: unless-stopped
+
+  smn-alerts-updater:
+    image: curlimages/curl:8.12.1
+    container_name: smn-alerts-updater
+    depends_on:
+      - smn-alerts
+    command:
+      - sh
+      - -c
+      - while true; do curl -fsS http://smn-alerts:5080/update || true; sleep 300; done
+    restart: unless-stopped
+
+volumes:
+  nginx-cache:

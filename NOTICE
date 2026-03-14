@@ -1,0 +1,32 @@
+Atribución de contenidos y autoría
+
+Autores del proyecto de software:
+
+- Alejandro Ricardo Tcachuc (`janotkutn@gmail.com`)
+
+Licencia del código fuente de esta API:
+
+- MIT License
+
+Este proyecto consume y redistribuye metadatos y contenidos derivados del Servicio Meteorológico Nacional (SMN) de la República Argentina, incluyendo alertas obtenidas desde:
+
+- https://ssl.smn.gob.ar/feeds/CAP/rss_alertaCAP_nuevo.xml
+
+Cada item del RSS enlaza a documentos CAP XML publicados por el SMN.
+
+Reconocimiento:
+- Fuente: Servicio Meteorológico Nacional (SMN), República Argentina
+- Sitio oficial: https://www.smn.gob.ar/
+
+Licencia de contenidos del SMN:
+- Creative Commons Reconocimiento 2.5 Argentina License
+
+Referencias:
+- https://repositorio.smn.gob.ar/community-list
+- https://repositorio.smn.gob.ar/handle/20.500.12160/2622
+
+Al reutilizar o redistribuir datos provenientes del SMN mediante este proyecto, debe mantenerse la atribución correspondiente al SMN y respetarse la licencia aplicable a dichos contenidos.
+
+Separación de licencias:
+- El código fuente y la implementación de esta API se distribuyen bajo licencia MIT.
+- Los datos, alertas, textos y documentos originados por el SMN conservan su licencia y atribución originales.
